@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Oori Ruchulu Menu</title>
+  <link rel="stylesheet" href="ruchulu.css">
+</head>
+
+<body> <!-- My Orders Button --> <a href="my_orders.html" id="myOrdersLogo"
+    style="text-decoration:none;position:absolute;top:20px;right:30px; font-size:1.3em;font-weight:bold;color:#d2691e;background:#fff3e0; padding:8px 18px;border-radius:30px;box-shadow:0 2px 8px #0001; display:flex;align-items:center;gap:8px;z-index:10;">
+    <img src="./assets/my_order.png" alt="My Orders" style="height:28px;width:28px;vertical-align:middle;"> My Orders
+  </a>
+  <h1>🍲 Oori Ruchulu Menu</h1>
+  <div class="container"> <!-- Left: categories + ads -->
+    <div id="categories-ads-col">
+      <div id="categories"></div>
+      <div id="adsContainer"> <b>Special Offer!</b><br> Get 10% off on all Biryani orders today! </div>
+    </div> <!-- Middle: items list -->
+    <div id="itemsList"></div> <!-- Right: details -->
+    <div id="itemDetails"> <!-- Content will be filled by JS --> </div>
+  </div> <!-- ✅ properly closed container --> <!-- JS to fill details dynamically -->
+  <script> // Parse query params const params = new URLSearchParams(window.location.search); const name = params.get('name') || 'Hyderabadi Chicken Biryani'; const price = params.get('price') || 250; const image = params.get('image') || './assets/Screenshot 2025-08-11 141538.png'; document.getElementById('itemDetails').innerHTML = <h2>${name}</h2> <img src="${image}" alt="${name}" style="width:200px; height:auto;"> <p>Price: ₹${price}</p> <label>Quantity:</label> <input type="number" id="quantity" value="1" min="1" onchange="updateTotal(${price})"> <p id="totalPrice">Total: ₹${price}</p> <label>Delivery Location:</label> <input type="text" id="location" placeholder="Enter your location"> <button onclick="placeOrder('${name}', ${price})">Order</button> ; </script>
+  <script src="script.js"></script>
+</body>
+
+</html>
